@@ -2218,3 +2218,7 @@ a:hover {
 [data-bs-theme="dark"] .ht-form-control:focus {
   box-shadow: 0 0 0 0.2rem rgb(185 210 172 / 30%);
 }
+.ht-habit-link,
+.ht-habit-link:hover {
+    text-decoration: none;
+}

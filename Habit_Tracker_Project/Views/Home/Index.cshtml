@@ -21,7 +21,7 @@
             <partial name="_HeaderPreferences" />
             @if (User.Identity != null && User.Identity.IsAuthenticated)
             {
-                <span class="ht-home-greeting">@SharedLocalizer["Hello, {0}!", User.Identity.Name]</span>
+                <a asp-controller="Users" asp-action="Profile" class="ht-home-greeting">@SharedLocalizer["Hello, {0}!", User.Identity.Name]</a>
                 <a asp-controller="Dashboard" asp-action="Index" class="btn ht-btn-primary">@SharedLocalizer[LocalizationKeys.Navigation.Dashboard]</a>
             }
             else

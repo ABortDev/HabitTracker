@@ -28,7 +28,7 @@ namespace Habit_Tracker_Project.Controllers
         {
             var userId = GetCurrentUserId();
             var items = await _context.Notifications
-                .Where(n => n.UserId == userId && n.Type != NotificationType.Reminder)
+                .Where(n => n.UserId == userId)
                 .OrderByDescending(n => n.CreatedAt)
                 .ToListAsync();
 
@@ -43,10 +43,10 @@ namespace Habit_Tracker_Project.Controllers
             var unreadCount = await _context.Notifications
                 .CountAsync(n => n.UserId == userId
                     && !n.IsRead
-                    && n.Type != NotificationType.Reminder);
+                    );
 
             var items = await _context.Notifications
-                .Where(n => n.UserId == userId && n.Type != NotificationType.Reminder)
+                .Where(n => n.UserId == userId)
                 .OrderByDescending(n => n.CreatedAt)
                 .Take(8)
                 .Select(n => new
@@ -73,7 +73,7 @@ namespace Habit_Tracker_Project.Controllers
 
         private string LocalizeMessage(string message)
         {
-            if (message.StartsWith("You completed ", StringComparison.Ordinal))
+            if (message.StartsWith("You completed {0}", StringComparison.Ordinal))
             {
                 var habitTitle = message["You completed ".Length..].TrimEnd('.');
                 return _localizer["You completed {0}.", habitTitle].Value;

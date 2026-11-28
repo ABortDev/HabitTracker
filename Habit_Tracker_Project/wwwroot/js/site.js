@@ -97,7 +97,9 @@
                 badge.hidden = unreadCount === 0;
                 count.textContent = unreadCount ? `${unreadCount} ${unreadText}` : '';
 
-                if (!isFirstLoad && newItems.length) showToast(newItems[0]);
+                if (!isFirstLoad) {
+                    newItems.forEach(showToast);
+                }
             } catch {
                 // Notification polling is non-critical and should not interrupt the page.
             }

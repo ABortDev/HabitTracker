@@ -93,7 +93,7 @@ namespace Habit_Tracker_Project.Controllers
             string firstName = model.FullName.Split(' ')[0];
             var newUser = new User
             {
-                UserName = firstName + "_" + Guid.NewGuid().ToString()[..3],
+                UserName = firstName,
                 Email = model.Email,
                 FullName = model.FullName,
                 CreatedAt = DateTime.UtcNow,

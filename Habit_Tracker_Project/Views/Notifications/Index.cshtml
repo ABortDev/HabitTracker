@@ -18,7 +18,7 @@
             foreach (var notification in Model)
             {
                 var localizedMessage = notification.Message;
-                if (notification.Message.StartsWith("You completed ", StringComparison.Ordinal))
+                if (notification.Message.StartsWith("You completed {0} ", StringComparison.Ordinal))
                 {
                     var habitTitle = notification.Message["You completed ".Length..].TrimEnd('.');
                     localizedMessage = SharedLocalizer["You completed {0}.", habitTitle].Value;
